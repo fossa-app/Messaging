@@ -34,7 +34,7 @@ public class MessagePublisher(
     private readonly TimeProvider timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
 
     /// <inheritdoc/>
-    public async Task<DeliveryResult<string?, byte[]>> PublishAsync(
+    public Task<DeliveryResult<string?, byte[]>> PublishAsync(
         IMessage message,
         long companyId,
         string entityName,
@@ -60,6 +60,6 @@ public class MessagePublisher(
 
         var kafkaMessage = cloudEvent.ToKafkaMessage(ContentMode.Structured, this.cloudEventFormatter);
 
-        return await producer.ProduceAsync(topic, kafkaMessage, cancellationToken).ConfigureAwait(false);
+        return producer.ProduceAsync(topic, kafkaMessage, cancellationToken);
     }
 }
